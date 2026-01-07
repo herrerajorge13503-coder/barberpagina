@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barbería Elite - Estilo Masculino</title>
+    <style>
+        /* Reset básico */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Fuentes modernas */
+        body {
+            font-family: 'Montserrat', sans-serif;
+            line-height: 1.6;
+            color: #fff;
+            background-color: #000;
+        }
+
+        /* Colores: Negro, gris, dorado */
+        .bg-dark { background-color: #000; }
+        .bg-gray { background-color: #333; }
+        .text-gold { color: #D4AF37; }
+        .text-light { color: #ccc; }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background-color 0.3s ease;
+        }
+
+        header .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #D4AF37;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+        }
+
+        nav ul li {
+            margin-left: 2rem;
+        }
+
+        nav ul li a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        nav ul li a:hover {
+            color: #D4AF37;
+        }
+
+        /* Hero */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://via.placeholder.com/1920x1080/333/000?text=Barberia+Hero') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0 2rem;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            animation: fadeInUp 1.2s ease-out;
+        }
+
+        .btn {
+            background-color: #D4AF37;
+            color: #000;
+            padding: 0.8rem 2rem;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+
+        .btn:hover {
+            background-color: #fff;
+            transform: translateY(-5px);
+        }
+
+        /* Secciones */
+        section {
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        section h2 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 2rem;
+            color: #D4AF37;
+        }
+
+        /* Sobre Nosotros */
+        .about {
+            background-color: #333;
+            text-align: center;
+        }
+
+        .about p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Servicios */
+        .services {
+            background-color: #000;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .service {
+            background-color: #333;
+            padding: 2rem;
+            text-align: center;
+            border-radius: 10px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .service:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+        }
+
+        .service h3 {
+            margin-bottom: 1rem;
+            color: #D4AF37;
+        }
+
+        /* Galería */
+        .gallery {
+            background-color: #333;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .gallery img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px;
+            transition: transform 0.3s ease;
+        }
+
+        .gallery img:hover {
+            transform: scale(1.05);
+        }
+
+        /* Horarios y Ubicación */
+        .contact {
+            background-color: #000;
+            text-align: center;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .contact-item {
+            background-color: #333;
+            padding: 2rem;
+            border-radius: 10px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #000;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        footer .social-links a {
+            color: #D4AF37;
+            margin: 0 1rem;
+            font-size: 1.5rem;
+            transition: color 0.3s ease;
+        }
+
+        footer .social-links a:hover {
+            color: #fff;
+        }
+
+        /* Botón WhatsApp fijo */
+        .whatsapp-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: #25D366;
+            color: #fff;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            text-decoration: none;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+            transition: transform 0.3s ease;
+            z-index: 1000;
+        }
+
+        .whatsapp-btn:hover {
+            transform: scale(1.1);
+        }
+
+        /* Animaciones */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            header {
+                padding: 1rem;
+                flex-direction: column;
+            }
+
+            nav ul {
+                margin-top: 1rem;
+            }
+
+            nav ul li {
+                margin-left: 1rem;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1.2rem;
+            }
+
+            section {
+                padding: 2rem 1rem;
+            }
+
+            .services-grid, .gallery-grid, .contact-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <div class="logo">Barbería Elite</div>
+        <nav>
+            <ul>
+                <li><a href="#hero">Inicio</a></li>
+                <li><a href="#about">Sobre Nosotros</a></li>
+                <li><a href="#services">Servicios</a></li>
+                <li><a href="#gallery">Galería</a></li>
+                <li><a href="#contact">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="hero" class="hero">
+        <div>
+            <h1>Más que un corte, es un estilo</h1>
+            <p>Descubre la elegancia masculina en Barbería Elite</p>
+            <a href="#services" class="btn">Ver Servicios</a>
+        </div>
+    </section>
+
+    <section id="about" class="about">
+        <h2>Sobre Nosotros</h2>
+        <p>En Barbería Elite, nos dedicamos a ofrecer cortes de cabello y afeitados de alta calidad con un toque de sofisticación. Nuestro equipo de barberos expertos combina técnicas tradicionales con estilos modernos para realzar tu imagen masculina.</p>
+    </section>
+
+    <section id="services" class="services">
+        <h2>Servicios</h2>
+        <div class="services-grid">
+            <div class="service">
+                <h3>Corte Clásico</h3>
+                <p>Un corte atemporal que nunca pasa de moda.</p>
+            </div>
+            <div class="service">
+                <h3>Fade</h3>
+                <p>Transiciones suaves y precisas para un look moderno.</p>
+            </div>
+            <div class="service">
+                <h3>Barba</h3>
+                <p>Afeitado y perfilado profesional para una barba impecable.</p>
+            </div>
+            <div class="service">
+                <h3>Cejas</h3>
+                <p>Definición perfecta para completar tu estilo.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery" class="gallery">
+        <h2>Galería</h2>
+        <div class="gallery-grid">
+            <img src="https://via.placeholder.com/300x200/666/000?text=Corte+1" alt="Corte 1">
+            <img src="https://via.placeholder.com/300x200/666/000?text=Corte+2" alt="Corte 2">
+            <img src="https://via.placeholder.com/300x200/666/000?text=Corte+3" alt="Corte 3">
+            <img src="https://via.placeholder.com/300x200/666/000?text=Corte+4" alt="Corte 4">
+            <img src="https://via.placeholder.com/300x200/666/000?text=Corte+5" alt="Corte 5">
+            <img src="https://via.placeholder.com/300x200/666/000?text=Corte+6" alt="Corte 6">
+        </div>
+    </section>
+
+    <section id="contact" class="contact">
+        <h2>Horarios y Ubicación</h2>
+        <div class="contact-grid">
+            <div class="contact-item">
+                <h3>Horarios</h3>
+                <p>Lunes a Viernes: 9:00 AM - 8:00 PM<br>Sábados: 8:00 AM - 6:00 PM<br>Domingos: Cerrado</p>
+            </div>
+            <div class="contact-item">
+                <h3>Ubicación</h3>
+                <p>Calle Principal 123, Ciudad, País<br>Teléfono: +123 456 7890</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="social-links">
+            <a href="#" aria-label="Facebook">📘</a>
+            <a href="#" aria-label="Instagram">📷</a>
+            <a href="#" aria-label="Twitter">🐦</a>
+        </div>
+        <p>&copy; 2023 Barbería Elite. Todos los derechos reservados.</p>
+    </footer>
+
+    <a href="https://wa.me/1234567890" class="whatsapp-btn" target="_blank">💬</a>
+</body>
+</html>
